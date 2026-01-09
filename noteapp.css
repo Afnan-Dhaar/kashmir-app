@@ -1,0 +1,118 @@
+#notes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.note-card {
+    width: 200px;
+    background: #fffed1;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: relative;
+    word-break: break-word;
+}
+
+.note-card p {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.note-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.note-btn {
+    border: none;
+    background: #333;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.note-btn:hover {
+    opacity: 0.8;
+}
+
+.note-pin {
+    background: #f7b500;
+}
+
+.note-delete {
+    background: #d9534f;
+}
+
+.note-input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#note-text {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+#note-input {
+    width: 97%;
+    height: 120px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    font-size: 16px;
+    outline: none;
+}
+#notes h2{
+    margin-top: 10px;
+    margin-bottom:20px;
+}
+
+.add-btn {
+    width: 99%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #007bff;
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.notes-list .note-box {
+    background: white;
+    color: black;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    position: relative;
+    width: 400px;
+}
+
+.note-box p {
+    margin: 0;
+    color: black;
+    font-size: 16px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+note-delete {
+    position: absolute;
+    top: 13px;
+    right:15px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}

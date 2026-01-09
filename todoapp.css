@@ -1,0 +1,107 @@
+/* Top bar (search + sort) */
+#todo-top-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#search-todo, 
+#sort-todo,
+#todo-priority,
+#todo-date {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* Main input area */
+#todo-input-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+#add-todo-btn {
+    padding: 10px 15px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+#add-todo-btn:hover {
+    background: #45a049;
+}
+
+/* Todo Items */
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-item {
+    background: #263445;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+}
+
+.todo-left span {
+    display: block;
+}
+
+.priority {
+    font-size: 13px;
+    opacity: .7;
+}
+
+.date {
+    font-size: 12px;
+    opacity: .6;
+}
+
+.todo-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.todo-btn {
+    padding: 6px 8px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+.complete-btn { background: #4CAF50; color: white; }
+.edit-btn { background: #ffcc00; color: black; }
+.delete-btn { background: #ff5252; color: white; }
+
+.todo-item.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+#clear-todo {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #d9534f;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#clear-todo:hover {
+    background: #c9302c;
+}

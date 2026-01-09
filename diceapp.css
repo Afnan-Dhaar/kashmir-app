@@ -1,0 +1,45 @@
+#dice {
+    padding: 20px;
+    text-align: center;
+}
+
+.dice-container {
+    max-width: 320px;
+    margin: auto;
+}
+
+.dice-display {
+    font-size: 80px;
+    transition: transform .3s ease-in-out;
+}
+
+.dice-status {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #777;
+}
+
+.dice-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dice-btn:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+}
+
+.dice-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+}

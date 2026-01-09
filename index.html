@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="general.css">
+    <link rel="stylesheet" href="todoapp.css">
+    <link rel="stylesheet" href="clock.css">
+    <link rel="stylesheet" href="weatherapp.css">
+    <link rel="stylesheet" href="counterapp.css">
+    <link rel="stylesheet" href="feedbackform.css">
+    <link rel="stylesheet" href="noteapp.css">
+    <link rel="stylesheet" href="calculatorapp.css">
+    <link rel="stylesheet" href="passwordapp.css">
+    <link rel="stylesheet" href="calenderapp.css">
+    <link rel="stylesheet" href="diceapp.css">
+    <link rel="icon" href="ChatGPT Image Dec 15, 2025, 02_53_18 PM.png" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="ChatGPT Image Dec 15, 2025, 02_53_18 PM.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="ChatGPT Image Dec 15, 2025, 02_53_18 PM.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ChatGPT Image Dec 15, 2025, 02_53_18 PM.png">
+    <title>Kashur App</title>
+</head>
+<body>
+    <div id="splash">
+        <h1 id="typewriter"></h1>
+    </div>
+    <div id="auth-box" class="hidden">
+        <h2 id="auth-title">CHOOSE BELOW</h2>
+
+        <div id="auth-options">
+            <button onclick="showSignup()">Signup</button>
+            <button onclick="showLogin()">Login</button>
+        </div>
+
+        <form id="auth-form" class="hidden" onsubmit="handleSubmit(event)">
+    <input type="text" id="username" placeholder="Username" class="hidden">
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit" id="submit-btn"></button>
+</form>
+
+
+        <p id="error"></p>
+    </div>
+    <div id="home-screen" class="hidden home-layout">
+        <div id="dashboard">
+            <h2>Dashboard</h2>
+
+            <div class="menu-item" onclick="showApp('todo')">📝 Todo List</div>
+
+            <div class="menu-item" onclick="toggleClockDropdown()">⏰ Clock</div>
+            <div id="clock-dropdown" class="dropdown hidden">
+                <div class="dropdown-item" onclick="showApp('analog-clock')">Analog Clock</div>
+                <div class="dropdown-item" onclick="showApp('digital-clock')">Digital Clock</div>
+            </div>
+
+            <div class="menu-item" onclick="showApp('weather')">🌦 Weather</div>
+            <div class="menu-item" onclick="showApp('counter')">🔢 Counter</div>
+            <div class="menu-item" onclick="showApp('feedback')">✉️ Feedback</div>
+            <div class="menu-item" onclick="showApp('notes')">🗒️ Notes</div>
+            <div class="menu-item" onclick="showApp('calculator')">🧮 Calculator</div>
+            <div class="menu-item" onclick="showApp('password-manager')">🔐 Password Manager</div>
+            <div class="menu-item" onclick="showApp('calendar')">📅 Calendar</div>
+            <div class="app-card menu-item" onclick="showApp('dice')">🎲 Dice Roller</div>
+
+            <button id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <div id="app-container">
+            <h1 id="welcome-user"></h1>
+            <div id="todo" class="app-screen hidden">
+    <h2>Todo List</h2>
+
+    <!-- Search + Sort Row -->
+    <div id="todo-top-bar">
+        <input type="text" id="search-todo" placeholder="Search task..." oninput="filterTodos()">
+
+        <select id="sort-todo" onchange="sortTodos()">
+            <option value="default">Sort By</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="priority">Priority</option>
+            <option value="date">Due Date</option>
+            <option value="completed">Completed</option>
+        </select>
+    </div>
+
+    <!-- Input Row -->
+    <div id="todo-input-box">
+        <input type="text" id="todo-input" placeholder="Add a new task...">
+
+        <select id="todo-priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <input type="date" id="todo-date">
+
+        <button id="add-todo-btn" onclick="addTodo()">Add</button>
+    </div>
+
+    <!-- Todo List -->
+    <ul id="todo-list"></ul>
+
+    <button id="clear-todo" onclick="clearAllTodos()">Clear All</button>
+            </div>
+            <div id="analog-clock" class="app-screen hidden">
+                <div class="app-box">
+                    <h2>Analog Clock</h2>
+
+                    <div class="clock">
+    <div class="number number1">1</div>
+    <div class="number number2">2</div>
+    <div class="number number3">3</div>
+    <div class="number number4">4</div>
+    <div class="number number5">5</div>
+    <div class="number number6">6</div>
+    <div class="number number7">7</div>
+    <div class="number number8">8</div>
+    <div class="number number9">9</div>
+    <div class="number number10">10</div>
+    <div class="number number11">11</div>
+    <div class="number number12">12</div>
+
+    <div id="hour-hand" class="hand hour"></div>
+    <div id="minute-hand" class="hand minute"></div>
+    <div id="second-hand" class="hand second"></div>
+</div>
+
+                </div>
+            </div>
+            <div id="digital-clock" class="app-screen hidden">
+                <div class="app-box">
+                    <h2>Digital Clock</h2>
+                    <div id="digital-time" class="digital-time"></div>
+                </div>
+            </div>
+            <div id="weather" class="app-screen hidden">
+                <div class="app-box">
+
+                    <h2>Weather App</h2>
+
+                    <div id="weather-search">
+                        <input type="text" id="city-input" placeholder="Search city...">
+                        <button onclick="getWeather()">Search</button>
+                    </div>
+
+
+                    <div id="weather-result">
+                        <h3 id="weather-city"></h3>
+                        <img id="weather-icon" src="" alt="" style="width: 80px; display: none;">
+                        <p id="weather-temp"></p>
+                        <p id="weather-desc"></p>
+                    </div>
+
+                </div>
+            </div>
+            <div id="counter" class="app-screen hidden">
+                <div class="app-box">
+                    <h2>Counter App</h2>
+
+                    <div id="counter-display">0</div>
+
+                    <div class="counter-buttons">
+                        <button onclick="decrease()">➖</button>
+                        <button onclick="resetCounter()">🔄 Reset</button>
+                        <button onclick="increase()">➕</button>
+                    </div>
+                </div>
+            </div>
+            <div id="feedback" class="app-screen hidden">
+                <div class="app-box">
+                    <h2>Send Feedback</h2>
+
+                    <iframe name="feedbackFrame" style="display:none;"></iframe>
+
+                    <form id="feedback-form" action="" method="POST"
+                        target="feedbackFrame">
+
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <input type="text" name="name" id="fb-name" placeholder="Your Name" required>
+                        <input type="email" name="email" id="fb-email" placeholder="Your Email" required>
+                        <textarea name="message" id="fb-message" placeholder="Your Feedback Message"
+                            required></textarea>
+
+                        <button type="submit">Send</button>
+                    </form>
+
+                    <!-- Success Message -->
+                    <p id="feedback-success" style="color:green; display:none; margin-top:10px;">
+                        ✔ Feedback sent successfully!
+                    </p>
+                </div>
+            </div>
+            <div id="notes" class="app-screen hidden">
+                <div class="app-box">
+                    <h2>Notes</h2>
+
+                    <textarea id="note-input" placeholder="Write a note..."></textarea>
+
+                    <button onclick="addNote()" class="add-btn">Add Note</button>
+
+                    <div id="notes-list" class="notes-list"></div>
+                </div>
+            </div>
+            <div id="calculator" class="app-screen hidden" tabindex="0">
+                <h2>Calculator</h2>
+
+                <div class="calc-container">
+                    <div id="calc-display" class="calc-display">0</div>
+
+                    <div class="calc-buttons">
+                        <button onclick="clearCalc()" class="btn ac">AC</button>
+                        <button onclick="deleteLast()" class="btn">DEL</button>
+                        <button onclick="appendOperator('/')" class="btn">÷</button>
+                        <button onclick="appendOperator('*')" class="btn">×</button>
+
+                        <button onclick="appendNumber('7')" class="btn">7</button>
+                        <button onclick="appendNumber('8')" class="btn">8</button>
+                        <button onclick="appendNumber('9')" class="btn">9</button>
+                        <button onclick="appendOperator('-')" class="btn">−</button>
+
+                        <button onclick="appendNumber('4')" class="btn">4</button>
+                        <button onclick="appendNumber('5')" class="btn">5</button>
+                        <button onclick="appendNumber('6')" class="btn">6</button>
+                        <button onclick="appendOperator('+')" class="btn">+</button>
+
+                        <button onclick="appendNumber('1')" class="btn">1</button>
+                        <button onclick="appendNumber('2')" class="btn">2</button>
+                        <button onclick="appendNumber('3')" class="btn">3</button>
+                        <button onclick="calculateResult()" class="btn equals">=</button>
+
+                        <button onclick="appendNumber('0')" class="btn zero">0</button>
+                        <button onclick="appendDecimal()" class="btn">.</button>
+                    </div>
+                </div>
+            </div>
+            <div id="password-manager" class="app-screen hidden">
+                <h2>Password Manager</h2>
+
+                <div class="pm-form">
+                    <input type="text" id="pm-site" placeholder="Site / App Name">
+                    <input type="text" id="pm-username" placeholder="Username / Email">
+                    <input type="password" id="pm-password" placeholder="Password">
+                    <button onclick="addPassword()">Save Password</button>
+                </div>
+
+                <h3>Your Saved Passwords</h3>
+                <div id="pm-list"></div>
+            </div>
+            <div id="calendar" class="app-screen hidden">
+                <h2>Calendar</h2>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button onclick="prevMonth()">❮</button>
+                        <h3 id="calendar-month-year"></h3>
+                        <button onclick="nextMonth()">❯</button>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <div class="day-name">Sun</div>
+                        <div class="day-name">Mon</div>
+                        <div class="day-name">Tue</div>
+                        <div class="day-name">Wed</div>
+                        <div class="day-name">Thu</div>
+                        <div class="day-name">Fri</div>
+                        <div class="day-name">Sat</div>
+                    </div>
+
+                    <div id="calendar-days" class="calendar-days"></div>
+                </div>
+            </div>
+            <div class="app-screen hidden" id="dice">
+                <div class="dice-container">
+                    <h2 class="app-title">Dice Roller</h2>
+
+                    <div class="dice-box">
+                        <p id="dice-result" class="dice-display">🎲</p>
+                        <p id="dice-status" class="dice-status">Ready to roll</p>
+                    </div>
+
+                    <button id="dice-roll-btn" class="dice-btn" onclick="rollDiceApp()">
+                        Roll!
+                    </button>
+                </div>
+            </div>
+        </div>
+        <script src="general.js"></script>
+        <script src="todoapp.js"></script>
+        <script src="clockapp.js"></script>
+        <script src="weatherapp.js"></script>
+        <script src="counterapp.js"></script>
+        <script src="feedbackform.js"></script>
+        <script src="notesapp.js"></script>
+        <script src="calculatorapp.js"></script>
+        <script src="passwordapp.js"></script>
+        <script src="calenderapp.js"></script>
+        <script src="diceapp.js"></script>
+</body>
+</html>

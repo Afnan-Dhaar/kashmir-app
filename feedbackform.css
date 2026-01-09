@@ -1,0 +1,35 @@
+#feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+#feedback h2{
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+#feedback-form input,
+#feedback-form textarea {
+    padding: 20px;
+    font-size: 16px;
+    border-radius: 15px;
+    border: 1px solid #999;
+}
+
+#feedback-form textarea {
+    height: 150px;
+    resize: none;
+}
+
+#feedback-form button {
+    padding: 20px;
+    font-size: 18px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+#feedback-form button:hover {
+    background: #45a049;
+}
